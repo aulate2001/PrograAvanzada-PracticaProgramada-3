@@ -1,0 +1,18 @@
+@* mensajes de tempdata de las operaciones mvc *@
+@if (TempData["Exito"] is string exito)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @exito
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+@if (TempData["Error"] is string error)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @error
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@* contenedor para mensajes de ajax, lo llena el js *@
+<div id="alertas-ajax"></div>

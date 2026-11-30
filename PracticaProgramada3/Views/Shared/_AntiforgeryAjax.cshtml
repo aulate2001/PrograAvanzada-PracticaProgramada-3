@@ -1,0 +1,7 @@
+@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
+@{
+    // token para peticiones ajax, antiforgery.js lo envia en el header
+    var tokens = Antiforgery.GetAndStoreTokens(Context);
+}
+<meta name="antiforgery-token" content="@tokens.RequestToken" />
+<meta name="antiforgery-header" content="@tokens.HeaderName" />

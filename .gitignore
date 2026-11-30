@@ -1,0 +1,51 @@
+## visual studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+
+## build
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+publish/
+*.pubxml
+*.pubxml.user
+
+## visual studio code y rider
+.vscode/
+.idea/
+
+## pruebas y cobertura
+TestResults/
+*.trx
+coverage*.xml
+
+## nuget
+*.nupkg
+*.snupkg
+packages/
+
+## configuracion local con secretos
+appsettings.Local.json
+appsettings.*.Local.json
+secrets.json
+
+## logs y temporales
+*.log
+*.tmp
+*.bak
+
+## sistema operativo
+Thumbs.db
+.DS_Store
+Desktop.ini
+
+## herramientas de ia
+.claude/
+graphify-out/
