@@ -1,0 +1,25 @@
+@model PracticaProgramada3.Models.Cliente
+@{
+    ViewData["Title"] = "Detalle del cliente";
+}
+
+<h1 class="h3 mb-3">Detalle del cliente</h1>
+
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Cedula)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(m => m.Cedula)</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Nombre)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(m => m.Nombre)</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Correo)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(m => m.Correo)</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Telefono)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(m => m.Telefono)</dd>
+</dl>
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Editar</a>
+    <a asp-action="Index" class="btn btn-outline-secondary">Volver al listado</a>
+</div>

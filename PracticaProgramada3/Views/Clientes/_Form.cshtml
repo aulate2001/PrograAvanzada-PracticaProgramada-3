@@ -1,0 +1,31 @@
+@model PracticaProgramada3.Models.Cliente
+
+<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+@Html.HiddenFor(m => m.Id)
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="Cedula" class="form-label"></label>
+        <input asp-for="Cedula" class="form-control" maxlength="10" placeholder="Sin guiones" />
+        <span asp-validation-for="Cedula" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="Nombre" class="form-label"></label>
+        <input asp-for="Nombre" class="form-control" maxlength="150" />
+        <span asp-validation-for="Nombre" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="Correo" class="form-label"></label>
+        <input asp-for="Correo" type="email" class="form-control" maxlength="100" />
+        <span asp-validation-for="Correo" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="Telefono" class="form-label"></label>
+        <input asp-for="Telefono" class="form-control" maxlength="8" placeholder="8 dígitos" />
+        <span asp-validation-for="Telefono" class="text-danger"></span>
+    </div>
+</div>
