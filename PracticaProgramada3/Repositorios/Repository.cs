@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using PracticaProgramada3.Data;
-using PracticaProgramada3.Repositories.Interfaces;
+using PracticaProgramada3.Repositorios.Interfaces;
 
-namespace PracticaProgramada3.Repositories;
+namespace PracticaProgramada3.Repositorios;
 
 public class Repository<T>(ApplicationDbContext context) : IRepository<T> where T : class
 {

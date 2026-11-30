@@ -4,8 +4,8 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PracticaProgramada3.Data;
 using PracticaProgramada3.Filters;
-using PracticaProgramada3.Repositories;
-using PracticaProgramada3.Repositories.Interfaces;
+using PracticaProgramada3.Repositorios;
+using PracticaProgramada3.Repositorios.Interfaces;
 using PracticaProgramada3.Services;
 using PracticaProgramada3.Services.Interfaces;
 

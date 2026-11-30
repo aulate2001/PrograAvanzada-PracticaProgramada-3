@@ -1,4 +1,4 @@
-namespace PracticaProgramada3.Repositories.Interfaces;
+namespace PracticaProgramada3.Repositorios.Interfaces;
 
 // operaciones basicas de acceso a datos
 public interface IRepository<T> where T : class

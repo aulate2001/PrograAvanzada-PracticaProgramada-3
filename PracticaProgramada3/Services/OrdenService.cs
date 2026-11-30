@@ -1,6 +1,6 @@
 using PracticaProgramada3.Dtos;
 using PracticaProgramada3.Models;
-using PracticaProgramada3.Repositories.Interfaces;
+using PracticaProgramada3.Repositorios.Interfaces;
 using PracticaProgramada3.Services.Interfaces;
 
 namespace PracticaProgramada3.Services;
