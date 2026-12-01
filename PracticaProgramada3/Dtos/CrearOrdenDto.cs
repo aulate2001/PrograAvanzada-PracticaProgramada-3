@@ -19,6 +19,6 @@ public class CrearOrdenDto
     [StringLength(500)]
     public string Descripcion { get; set; } = string.Empty;
 
-    [Range(typeof(decimal), "0.01", "999999999", ErrorMessage = "El costo estimado debe ser mayor a cero.")]
+    [Range(typeof(decimal), "0.01", "999999999", ParseLimitsInInvariantCulture = true, ErrorMessage = "El costo estimado debe ser mayor a cero.")]
     public decimal CostoEstimado { get; set; }
 }
