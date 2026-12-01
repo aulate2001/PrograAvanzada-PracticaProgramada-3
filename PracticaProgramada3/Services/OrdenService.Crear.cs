@@ -5,8 +5,21 @@ namespace PracticaProgramada3.Services;
 
 public partial class OrdenService
 {
+    // lo usan el formulario mvc y post api/ordenes
     public async Task<OrdenDto> CrearAsync(CrearOrdenDto dto)
     {
+        var equipo = dto.Equipo?.Trim() ?? string.Empty;
+        var descripcion = dto.Descripcion?.Trim() ?? string.Empty;
+
+        if (string.IsNullOrWhiteSpace(equipo))
+            throw ReglaNegocioException.Invalida("El equipo es obligatorio.");
+
+        if (string.IsNullOrWhiteSpace(descripcion))
+            throw ReglaNegocioException.Invalida("La descripción del problema es obligatoria.");
+
+        if (dto.CostoEstimado <= 0)
+            throw ReglaNegocioException.Invalida("El costo estimado debe ser mayor a cero.");
+
         var cliente = await clientes.ObtenerPorIdAsync(dto.ClienteId);
         if (cliente is null)
             throw ReglaNegocioException.Invalida("El cliente seleccionado no existe.");
@@ -21,8 +34,8 @@ public partial class OrdenService
             Cliente = cliente,
             TipoServicioId = tipoServicio.Id,
             TipoServicio = tipoServicio,
-            Equipo = dto.Equipo.Trim(),
-            Descripcion = dto.Descripcion.Trim(),
+            Equipo = equipo,
+            Descripcion = descripcion,
             CostoEstimado = dto.CostoEstimado,
             Estado = EstadoOrden.Pendiente,
             FechaIngreso = DateTime.UtcNow

@@ -1,0 +1,16 @@
+@model PracticaProgramada3.Models.Cliente
+@{
+    ViewData["Title"] = "Eliminar cliente";
+}
+
+<h1 class="h3 mb-3">Eliminar cliente</h1>
+
+<div class="alert alert-warning">
+    Vas a eliminar a <strong>@Model.Nombre</strong> (cédula @Model.Cedula).
+    Un cliente con órdenes asociadas no se puede eliminar.
+</div>
+
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+</form>
