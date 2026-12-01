@@ -3,7 +3,6 @@ using PracticaProgramada3.Models;
 
 namespace PracticaProgramada3.Services;
 
-// rf-02
 public partial class OrdenService
 {
     // lo usan el formulario mvc y post api/ordenes
@@ -12,7 +11,6 @@ public partial class OrdenService
         var equipo = dto.Equipo?.Trim() ?? string.Empty;
         var descripcion = dto.Descripcion?.Trim() ?? string.Empty;
 
-        // reglas de negocio, 400 si no se cumplen
         if (string.IsNullOrWhiteSpace(equipo))
             throw ReglaNegocioException.Invalida("El equipo es obligatorio.");
 
@@ -22,29 +20,30 @@ public partial class OrdenService
         if (dto.CostoEstimado <= 0)
             throw ReglaNegocioException.Invalida("El costo estimado debe ser mayor a cero.");
 
-        if (await clientes.ObtenerPorIdAsync(dto.ClienteId) is null)
+        var cliente = await clientes.ObtenerPorIdAsync(dto.ClienteId);
+        if (cliente is null)
             throw ReglaNegocioException.Invalida("El cliente seleccionado no existe.");
 
-        if (!await tiposServicio.ExisteAsync(dto.TipoServicioId))
+        var tipoServicio = await tiposServicio.ObtenerPorIdAsync(dto.TipoServicioId);
+        if (tipoServicio is null)
             throw ReglaNegocioException.Invalida("El tipo de servicio seleccionado no existe.");
 
-        // estado y fecha de ingreso los asigna el sistema, no el usuario
         var orden = new Orden
         {
-            ClienteId = dto.ClienteId,
-            TipoServicioId = dto.TipoServicioId,
+            ClienteId = cliente.Id,
+            Cliente = cliente,
+            TipoServicioId = tipoServicio.Id,
+            TipoServicio = tipoServicio,
             Equipo = equipo,
             Descripcion = descripcion,
             CostoEstimado = dto.CostoEstimado,
             Estado = EstadoOrden.Pendiente,
-            FechaIngreso = DateTime.Now
+            FechaIngreso = DateTime.UtcNow
         };
 
         await ordenes.AgregarAsync(orden);
         await ordenes.GuardarAsync();
 
-        // se vuelve a leer para traer el nombre del cliente y del servicio
-        var creada = await ordenes.ObtenerConDetalleAsync(orden.Id);
-        return ADto(creada!);
+        return ADto(orden);
     }
 }

@@ -15,7 +15,7 @@ public class Orden
     [Display(Name = "Descripción del problema")]
     public string Descripcion { get; set; } = string.Empty;
 
-    [Range(typeof(decimal), "0.01", "999999999", ErrorMessage = "El costo estimado debe ser mayor a cero.")]
+    [Range(typeof(decimal), "0.01", "999999999", ParseLimitsInInvariantCulture = true, ErrorMessage = "El costo estimado debe ser mayor a cero.")]
     [Display(Name = "Costo estimado")]
     public decimal CostoEstimado { get; set; }
 
