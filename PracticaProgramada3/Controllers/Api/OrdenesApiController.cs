@@ -17,6 +17,13 @@ public class OrdenesApiController(IOrdenService ordenes) : ControllerBase
         return Ok(await ordenes.ListarAsync(estado));
     }
 
+    // rf-03, contadores por estado para la pantalla de consulta
+    [HttpGet("contadores")]
+    public async Task<ActionResult<ConteoEstadosDto>> Contadores()
+    {
+        return Ok(await ordenes.ContarPorEstadoAsync());
+    }
+
     [HttpGet("{id:int}")]
     public async Task<ActionResult<OrdenDto>> Obtener(int id)
     {

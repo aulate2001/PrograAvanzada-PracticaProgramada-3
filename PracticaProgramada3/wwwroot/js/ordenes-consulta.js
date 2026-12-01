@@ -64,8 +64,20 @@ $(function () {
         return $fila.append($accion);
     }
 
+    // rf-03, contadores por estado
+    function cargarContadores() {
+        $.getJSON(`${apiUrl}/contadores`).done(function (c) {
+            $('#contador-Pendiente').text(c.pendiente);
+            $('#contador-EnReparacion').text(c.enReparacion);
+            $('#contador-Reparado').text(c.reparado);
+            $('#contador-Entregado').text(c.entregado);
+        });
+    }
+
     function cargarOrdenes() {
-        $.getJSON(apiUrl)
+        const estado = $('#filtro-estado').val();
+        cargarContadores();
+        $.getJSON(apiUrl, estado ? { estado: estado } : {})
             .done(function (ordenes) {
                 $tabla.empty();
                 if (ordenes.length === 0) {
@@ -105,6 +117,7 @@ $(function () {
         })
             .done(function (orden) {
                 $fila.replaceWith(crearFila(orden));
+                cargarOrdenes();
                 mostrarMensaje('success', `La orden #${orden.id} se actualizó a ${orden.estadoTexto}.`);
             })
             .fail(function (respuesta) {
@@ -115,6 +128,9 @@ $(function () {
                     : 'No fue posible actualizar el estado de la orden.');
             });
     });
+
+    // rf-03, filtrar sin recargar la página
+    $('#filtro-estado').on('change', cargarOrdenes);
 
     cargarOrdenes();
 });

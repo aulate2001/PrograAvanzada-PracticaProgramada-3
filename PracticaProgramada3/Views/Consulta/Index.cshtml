@@ -9,6 +9,26 @@
     </div>
 </div>
 
+@* rf-03, contadores por estado *@
+<div class="row g-3 mb-3 text-center">
+    <div class="col-6 col-md-3"><div class="card border-secondary"><div class="card-body"><div class="small text-muted">Pendiente</div><div class="fs-3 fw-bold" id="contador-Pendiente">0</div></div></div></div>
+    <div class="col-6 col-md-3"><div class="card border-warning"><div class="card-body"><div class="small text-muted">En reparación</div><div class="fs-3 fw-bold" id="contador-EnReparacion">0</div></div></div></div>
+    <div class="col-6 col-md-3"><div class="card border-info"><div class="card-body"><div class="small text-muted">Reparado</div><div class="fs-3 fw-bold" id="contador-Reparado">0</div></div></div></div>
+    <div class="col-6 col-md-3"><div class="card border-success"><div class="card-body"><div class="small text-muted">Entregado</div><div class="fs-3 fw-bold" id="contador-Entregado">0</div></div></div></div>
+</div>
+
+@* rf-03, filtro por estado sin recargar *@
+<div class="mb-3" style="max-width:260px">
+    <label for="filtro-estado" class="form-label">Filtrar por estado</label>
+    <select id="filtro-estado" class="form-select">
+        <option value="">Todos</option>
+        <option value="Pendiente">Pendiente</option>
+        <option value="EnReparacion">En reparación</option>
+        <option value="Reparado">Reparado</option>
+        <option value="Entregado">Entregado</option>
+    </select>
+</div>
+
 <div id="mensaje-ordenes" class="alert d-none" role="status" aria-live="polite"></div>
 
 <div class="table-responsive">
